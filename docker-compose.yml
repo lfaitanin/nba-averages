@@ -1,0 +1,8 @@
+version: '3.8'
+
+services:
+  nba-api:
+    build: .
+    container_name: nba-api
+    ports:
+      - "3000:3000"

@@ -1,8 +1,13 @@
-version: '3.8'
-
 services:
-  nba-api:
-    build: .
-    container_name: nba-api
-    ports:
-      - "3000:3000"
+  averages:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nba-averages
+    restart: unless-stopped
+    networks:
+      - nba_network
+
+networks:
+  nba_network:
+    external: true
